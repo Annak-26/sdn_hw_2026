@@ -17,7 +17,7 @@ class FlowRateTracker:
     def update(
         self, dpid: int, timestamp: float, flows: list[FlowCounter]
     ) -> dict[str, SourceRate]:
-         dt = timestamp - self.timestamps.get(dpid, timestamp)
+        dt = timestamp - self.timestamps.get(dpid, timestamp)
         previous = self.counters.get(dpid, {})
 
         result = {}
@@ -28,7 +28,7 @@ class FlowRateTracker:
             old = previous.get(flow.flow_id)
 
             if dt > 0 and old is not None:
-                if flow.duration >= old.duration:
+                if flow.duration is None or old.duration is None or flow.duration >= old.duration:
                     pps = max(0, flow.packets - old.packets) / dt
                     bps = max(0, flow.bytes - old.bytes) * 8 / dt
 

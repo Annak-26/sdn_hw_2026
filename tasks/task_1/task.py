@@ -79,8 +79,8 @@ class FlowMonitorApp(ForwardingSwitch):
 
         datapath.send_msg(msg)
 
-    @set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
-    def flow_stats_reply_handler(self, ev):
+@set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
+def flow_stats_reply_handler(self, ev):
         msg = ev.msg
 
         dp = msg.datapath
