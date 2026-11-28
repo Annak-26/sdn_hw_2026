@@ -56,6 +56,7 @@ class PolicyEngine:
 
                 decisions.append(
                     BlockDecision(
+                        dpid=dpid,
                         src_ip=ip,
                         block_seconds=seconds
                     )
