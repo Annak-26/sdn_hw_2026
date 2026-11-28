@@ -63,7 +63,7 @@ class AnomalyDetectionApp(FlowMonitorApp):
         datapath.send_msg(msg)
 
         self.logger.info(
-            «Blocked dpid=%s src=%s for %s seconds»,
+            "Blocked dpid=%s src=%s for %s seconds",
             datapath.id,
             src_ip,
             seconds
