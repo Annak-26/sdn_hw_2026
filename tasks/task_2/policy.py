@@ -8,13 +8,13 @@ class PolicyEngine:
         self.rules = {}
         self.blocks = {}
 
-        for rule in config[«rules»]:
-            ip = rule[«src_ip»]
-            max_pps = rule[«max_pps»]
-            seconds = rule[«block_seconds»]
+        for rule in config["rules"]:
+            ip = rule["src_ip"]
+            max_pps = rule["max_pps"]
+            seconds = rule["block_seconds"]
 
             if not isinstance(ip, str):
-                raise ValueError(«Invalid IPv4 address»)
+                raise ValueError("Invalid IPv4 address")
 
             IPv4Address(ip)
 
@@ -23,13 +23,13 @@ class PolicyEngine:
                 or not isfinite(max_pps)
                 or max_pps < 0
             ):
-                raise ValueError(«Invalid max_pps»)
+                raise ValueError("Invalid max_pps")
 
             if type(seconds) is not int or seconds <= 0:
-                raise ValueError(«Invalid block_seconds»)
+                raise ValueError("Invalid block_seconds")
 
             if ip in self.rules:
-                raise ValueError(«Duplicate IP address»)
+                raise ValueError("Duplicate IP address")
 
             self.rules[ip] = (max_pps, seconds)
 
@@ -46,7 +46,7 @@ class PolicyEngine:
 
             max_pps, seconds = self.rules[ip]
 
-            if blocks.get(ip, float(«-inf»)) > timestamp:
+            if blocks.get(ip, float("-inf")) > timestamp:
                 continue
 
             if rate.pps > max_pps:
@@ -67,7 +67,7 @@ class PolicyEngine:
         blocks = self.blocks.get(dpid, {})
 
         return [
-            {«src_ip»: ip, «until»: until}
+            {"src_ip": ip, "until": until}
             for ip, until in sorted(blocks.items())
             if until > timestamp
         ]
