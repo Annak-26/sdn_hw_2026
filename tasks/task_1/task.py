@@ -109,20 +109,20 @@ class FlowMonitorApp(ForwardingSwitch):
             del self._pending[dpid]
             self.publish_sample(dpid, now, counters)
 
-        def publish_sample(self, dpid, timestamp, flow_counters):
-            rates = self.tracker.update(dpid, timestamp, flow_counters)
-            self.after_rates(dpid, timestamp, rates)
-            self.metrics.update(
-                dpid, timestamp, rates, self.blocked_sources(dpid, timestamp)
+    def publish_sample(self, dpid, timestamp, flow_counters):
+        rates = self.tracker.update(dpid, timestamp, flow_counters)
+        self.after_rates(dpid, timestamp, rates)
+        self.metrics.update(
+            dpid, timestamp, rates, self.blocked_sources(dpid, timestamp)
+        )
+        for ip, rate in sorted(rates.items()):
+            self.logger.info(
+                "dpid=%s src=%s pps=%.2f bps=%.2f", dpid, ip, rate.pps, rate.bps
             )
-            for ip, rate in sorted(rates.items()):
-                self.logger.info(
-                    "dpid=%s src=%s pps=%.2f bps=%.2f", dpid, ip, rate.pps, rate.bps
-                )
 
-        def after_rates(self, dpid, timestamp, rates):
-            """Task 2 uses this hook to react to anomalous activity."""
+    def after_rates(self, dpid, timestamp, rates):
+        """Task 2 uses this hook to react to anomalous activity."""
 
-        def blocked_sources(self, dpid, timestamp):
-            """Task 2 uses this hook to export currently blocked IPs."""
-            return []
+    def blocked_sources(self, dpid, timestamp):
+        """Task 2 uses this hook to export currently blocked IPs."""
+        return []
