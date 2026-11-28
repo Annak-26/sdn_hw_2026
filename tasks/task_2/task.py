@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from tasks.task_1.task import FlowMonitorApp
 from tasks.task_2.policy import PolicyEngine
+from common.forwarding import BLOCK_PRIORITY
 
 POLICY = json.loads((ROOT / 'config/policies.json').read_text(encoding='utf-8'))
 
