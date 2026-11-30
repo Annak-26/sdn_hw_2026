@@ -153,22 +153,53 @@ PASS: temporary drop rule installed for anomalous source
 ### Проверка автоматической временной блокировки
 
 Терминал 1:
+
 ```bash
 osken-manager --ofp-tcp-listen-port 6653 tasks/task_2/task.py
 ```
+
 Терминал 2:
+
 ```bash
 sudo "$(which python3)" tasks/task_2/mininet_cli.py
 ```
+
 Mininet:
+
+```bash
+pingall
+```
+
+Терминал 3 - таблица правил до блокировки:
+
+```bash
+sudo ovs-ofctl -O OpenFlow13 dump-flows s1
+```
+
+Вывод команды:
+
+```text
+```
+
+Mininet:
+
 ```bash
 h1 ping -i 0.01 -c 1000 10.0.0.4
 ```
-Терминал 3:
+
+Терминал 3 - таблица правил во время блокировки:
+
 ```bash
-sh ovs-ofctl -O OpenFlow13 dump-flows s1
+sudo ovs-ofctl -O OpenFlow13 dump-flows s1
 ```
-Результат:
+
+Вывод команды:
+
+```text
+```
+
+
+Результат передачи пакетов:
 
 ```text
 1000 packets transmitted, 235 received, 76.5% packet loss
@@ -177,13 +208,26 @@ sh ovs-ofctl -O OpenFlow13 dump-flows s1
 После истечения времени блокировки:
 
 Mininet:
+
 ```bash
 sh sleep 11
 sh ovs-ofctl -O OpenFlow13 dump-flows s1
+```
+
+Вывод команды:
+
+```text
+```
+
+
+Mininet:
+
+```bash
 h1 ping -c 5 10.0.0.4
 ```
 
 Результат:
+
 ```text
 5 packets transmitted, 5 received, 0% packet loss
 ```
